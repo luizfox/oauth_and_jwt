@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: oauth-study
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The issuer URI tells Spring Security where to find the OpenID Connect discovery document.
+          # Spring will automatically fetch the JWKS (JSON Web Key Set) from Keycloak to validate JWT signatures.
+          # Discovery URL: http://localhost:8180/realms/study-realm/.well-known/openid-configuration
+          issuer-uri: http://localhost:8180/realms/study-realm
+
+# Custom properties for our TokenClient (programmatic token retrieval)
+keycloak:
+  auth-server-url: http://localhost:8180
+  realm: study-realm
+  confidential-client-id: study-app
+  confidential-client-secret: study-app-secret
+  public-client-id: study-app-public
+
+logging:
+  level:
+    org.springframework.security: DEBUG
